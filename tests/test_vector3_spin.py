@@ -22,11 +22,11 @@ def test_vector3_spin_offset_angles() -> None:
     v1 = Vector3(np.random.randn(3))
     v9 = Vector3(np.random.randn(9,3))
     EPS = 5.e-15
-    assert np.all(abs((v1.spin(X,0.) - v1).vals) < EPS)
-    assert np.all(abs((v9.spin(X,0.) - v9).vals) < EPS)
-    assert np.all(abs((v9.spin(X+Y,0.) - v9).vals) < EPS)
-    assert np.all(abs((v9.spin(X,np.pi) - v9).vals[:,0]) < EPS)
-    assert np.all(abs((v9.spin(X,np.pi) + v9).vals[:,1:]) < EPS)
+    assert np.all(np.abs((v1.spin(X,0.) - v1).vals) < EPS)
+    assert np.all(np.abs((v9.spin(X,0.) - v9).vals) < EPS)
+    assert np.all(np.abs((v9.spin(X+Y,0.) - v9).vals) < EPS)
+    assert np.all(np.abs((v9.spin(X,np.pi) - v9).vals[:,0]) < EPS)
+    assert np.all(np.abs((v9.spin(X,np.pi) + v9).vals[:,1:]) < EPS)
     angles = np.random.rand(22) * Scalar.PI
     assert np.all(abs(X.spin(X, angles) - X).vals < EPS)
     assert np.all(abs(X.spin(Z,  np.pi/2) - Y).vals < EPS)

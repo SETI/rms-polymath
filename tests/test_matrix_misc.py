@@ -45,15 +45,15 @@ def test_matrix_misc_outer_multiply() -> None:
     inverse = test.inverse()
     product = test * inverse
     DEL = 1.e-11
-    assert np.all(abs(product.vals[...,0,0] - 1) < DEL)
-    assert np.all(abs(product.vals[...,1,1] - 1) < DEL)
-    assert np.all(abs(product.vals[...,2,2] - 1) < DEL)
-    assert np.all(abs(product.vals[...,0,1]) < DEL)
-    assert np.all(abs(product.vals[...,1,0]) < DEL)
-    assert np.all(abs(product.vals[...,2,0]) < DEL)
-    assert np.all(abs(product.vals[...,0,2]) < DEL)
-    assert np.all(abs(product.vals[...,2,1]) < DEL)
-    assert np.all(abs(product.vals[...,1,2]) < DEL)
+    assert np.all(np.abs(product.vals[...,0,0] - 1) < DEL)
+    assert np.all(np.abs(product.vals[...,1,1] - 1) < DEL)
+    assert np.all(np.abs(product.vals[...,2,2] - 1) < DEL)
+    assert np.all(np.abs(product.vals[...,0,1]) < DEL)
+    assert np.all(np.abs(product.vals[...,1,0]) < DEL)
+    assert np.all(np.abs(product.vals[...,2,0]) < DEL)
+    assert np.all(np.abs(product.vals[...,0,2]) < DEL)
+    assert np.all(np.abs(product.vals[...,2,1]) < DEL)
+    assert np.all(np.abs(product.vals[...,1,2]) < DEL)
 
     ##################################################################################
     # Additional coverage tests
