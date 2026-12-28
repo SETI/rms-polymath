@@ -31,7 +31,9 @@ def _tangent(matrix: Matrix3, denom: tuple[int, ...] = ()) -> np.ndarray:
 
     skew = np.moveaxis(skew, (-2 - drank, -1 - drank), (-2, -1))
     values = matrix.values.reshape(matrix.shape + drank * (1,) + (3, 3))
-    return np.moveaxis(np.matmul(skew, values), (-2, -1), (-2 - drank, -1 - drank))
+    tangent: np.ndarray = np.moveaxis(np.matmul(skew, values), (-2, -1),
+                                      (-2 - drank, -1 - drank))
+    return tangent
 
 
 def _uses_quaternion(matrix: Qube) -> bool:
